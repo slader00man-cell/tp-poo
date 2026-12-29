@@ -73,19 +73,19 @@ private:
 public:
     Emprunt(string codeEmprunt, vector<Livre> listeLivres, Abonne abonneConcerne, string dateEmprunt, string dateRetourPrevue, string etat);
 
-    string getCodeEmprunt();
-    vector<Livre> getListeLivres();
-    Abonne getAbonneConcerne();
-    string getDateEmprunt();
-    string getDateRetourPrevue();
-    string getEtat();
+    string getCodeEmprunt() const { return codeEmprunt; }
+    vector<Livre> getListeLivres() const { return listeLivres; }
+    Abonne getAbonneConcerne() const { return abonneConcerne; }
+    string getDateEmprunt() const { return dateEmprunt; }
+    string getDateRetourPrevue() const { return dateRetourPrevue; }
+    string getEtat() const { return etat; }
 
-    void setCodeEmprunt(string codeEmprunt);
-    void setListeLivres(vector<Livre> listeLivres);
-    void setAbonneConcerne(Abonne abonneConcerne);
-    void setDateEmprunt(string dateEmprunt);
-    void setDateRetourPrevue(string dateRetourPrevue);
-    void setEtat(string etat);
+    void setCodeEmprunt(string valeur) { codeEmprunt = valeur; }
+    void setListeLivres(vector<Livre> valeur) { listeLivres = valeur; }
+    void setAbonneConcerne(Abonne valeur) { abonneConcerne = valeur; }
+    void setDateEmprunt(string valeur) { dateEmprunt = valeur; }
+    void setDateRetourPrevue(string valeur) { dateRetourPrevue = valeur; }
+    void setEtat(string valeur) { etat = valeur; }
     	
     bool estDejaEmprunte(Livre l);
     void ajouterLivre(Livre l);

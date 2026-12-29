@@ -43,7 +43,6 @@ bool Livre::comparer(const Livre& second)
     return this->code == second.code;
 }
 
-
 Abonne::Abonne(int identifiant, string nom, string prenom, string adresse, string telephone)
 : identifiant(identifiant), nom(nom), prenom(prenom), adresse(adresse), telephone(telephone)
 {}
@@ -94,26 +93,6 @@ Emprunt::Emprunt(string codeEmprunt, vector<Livre> listeLivres, Abonne abonneCon
     : codeEmprunt(codeEmprunt), listeLivres(listeLivres), abonneConcerne(abonneConcerne), dateEmprunt(dateEmprunt), dateRetourPrevue(dateRetourPrevue), etat(etat) {
 	}
 
-string Emprunt::getCodeEmprunt() {
-    return codeEmprunt;
-}
-
-vector<Livre> Emprunt::getListeLivres() {
-    return listeLivres;
-}
-
-Abonne Emprunt::getAbonneConcerne() {
-    return abonneConcerne;
-}
-
-string Emprunt::getDateEmprunt() {
-    return dateEmprunt;
-}
-
-string Emprunt::getDateRetourPrevue() {
-    return dateRetourPrevue;
-}
-
 bool Emprunt::estDejaEmprunte(Livre l) {
     if (etat == "retourne") {
         return false;
@@ -124,34 +103,6 @@ bool Emprunt::estDejaEmprunte(Livre l) {
         }
     }
     return false;
-}
-
-string Emprunt::getEtat() {
-    return etat;
-}
-
-void Emprunt::setCodeEmprunt(string codeEmprunt) {
-    this->codeEmprunt = codeEmprunt;
-}
-
-void Emprunt::setListeLivres(vector<Livre> listeLivres) {
-    this->listeLivres = listeLivres;
-}
-
-void Emprunt::setAbonneConcerne(Abonne abonneConcerne) {
-    this->abonneConcerne = abonneConcerne;
-}
-
-void Emprunt::setDateEmprunt(string dateEmprunt) {
-    this->dateEmprunt = dateEmprunt;
-}
-
-void Emprunt::setDateRetourPrevue(string dateRetourPrevue) {
-    this->dateRetourPrevue = dateRetourPrevue;
-}
-
-void Emprunt::setEtat(string etat) {
-    this->etat = etat;
 }
 
 void Emprunt::ajouterLivre(Livre l) {
