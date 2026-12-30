@@ -1,15 +1,16 @@
 #include <iostream>
 #include <limits>
 #include <vector>
-#include "dev.h"
+#include "Bibliotheque.h"
 
 using namespace std;
 
 int main() {
-    Livre l1(15, "livre1", "JK ROWLING", 1999);
-    Livre l2(16, "livre2", "DANIEL RADCLIFF", 2000);
-    Livre l3(17, "livre3", "Abdelouahed", 2007);
-    Livre l4(18, "livre4", "Victor Hugo", 1862);
+    Livre l1(15, "Harry Potter et le Prisonnier d'Azkaban", "J.K. Rowling", 1999);
+    Livre l2(16, "Harry Potter et la Coupe de feu", "J.K. Rowling", 2000);
+    Livre l3(17, "La Boite a merveilles", "Ahmed Sefrioui", 1954);
+    Livre l4(18, "Les Miserables", "Victor Hugo", 1862);
+	vector<Livre> tp = {l1, l2, l3, l4};
 
     Abonne a1(1, "Alami", "Sara", "Rabat", "0612345678");
     Abonne a2(2, "Bennani", "Yassine", "Casablanca", "0698765432");
@@ -20,29 +21,30 @@ int main() {
     Emprunt e3("EMP003", vector<Livre>{l4}, a3, "10/11/2026", "25/11/2026", "retourne");
 
     vector<Emprunt> listeEmprunts = {e1, e2, e3};
+    Bibliotheque biblio(listeEmprunts);
 
-    int choix, codeLiv, idAbonne,code,comb;
+    int choix, codeLiv, idAbonne,code,comb ,top;
     string codeEmp,CodeEmp2,datE,datR,etat2, dateEmp, dateRet, nouvelEtat, dateActuelle,l , etat;
 
-    while (true) {
-        cout << "\n========== MENU GESTION BIBLIOTHEQUE ==========\n"
-             << "--- CLASSE EMPRUNT ---\n"
-             << "1. Verifier si un livre est deja emprunte (dans un emprunt)\n"
-             << "2. Ajouter un livre a un emprunt\n"
-             << "3. Supprimer un livre d'un emprunt\n"
-             << "4. Changer l'etat d'un emprunt\n"
-             << "5. Afficher un emprunt (livres + abonne)\n"
-             << "6. Calculer la duree d'un emprunt\n"
-             << "--- TABLEAU DES EMPRUNTS ---\n"
-             << "7. Verifier si un livre est deja emprunte (global)\n"
-             << "8. Verifier l'existence d'un emprunt\n"
-             << "9. Ajouter un emprunt\n"
+    do{
+        cout << "\n==========MENU GESTION BIBLIOTHEQUE==========\n"
+             << "---CLASSE EMPRUNT---\n"
+             << "1.  Verifier si un livre est deja emprunte (dans un emprunt)\n"
+             << "2.  Ajouter un livre a un emprunt\n"
+             << "3.  Supprimer un livre d'un emprunt\n"
+             << "4.  Changer l'etat d'un emprunt\n"
+             << "5.  Afficher un emprunt (livres + abonne)\n"
+             << "6.  Calculer la duree d'un emprunt\n"
+             << "---TABLEAU DES EMPRUNTS---\n"
+             << "7.  Verifier si un livre est deja emprunte (global)\n"
+             << "8.  Verifier l'existence d'un emprunt\n"
+             << "9.  Ajouter un emprunt\n"
              << "10. Modifier les dates d'un emprunt\n"
              << "11. Supprimer un emprunt\n"
              << "12. Afficher tous les emprunts avec leurs durees\n"
              << "13. Marquer et retourner les emprunts en retard\n"
              << "14. Afficher les emprunts dont la date de retour est aujourd'hui\n"
-             << "0. Quitter\n"
+             << "0.  Quitter\n"
              << "Votre choix : ";
 
 		cin >> choix;
@@ -59,7 +61,7 @@ int main() {
                 	cin >> codeEmp;
                 	cin.ignore(numeric_limits<streamsize>::max(), '\n');
 				}while(codeEmp!="EMP001" && codeEmp!="EMP002" && codeEmp!="EMP003");
-                cout << "entrer le livre qui verifier :";
+                cout << "entrer le code du livre a verifier :";
                 cin >> code;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 if(codeEmp =="EMP001"){
@@ -111,6 +113,7 @@ int main() {
     			l.saisir(); 
     			if(codeEmp =="EMP001"){
                 	e1.ajouterLivre(l);
+    				tp.push_back(l);
 				}
 				else if(codeEmp =="EMP002"){
                 	e2.ajouterLivre(l);
@@ -224,11 +227,12 @@ int main() {
             	cout << "entrer le livre qui verifier :";
                 cin >> code;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                for (int i = 0; i < listeEmprunts.size(); i++) {
-                	vector<Livre> liste = listeEmprunts[i].getListeLivres();
+                vector<Emprunt> empruntsActuels = biblio.getEmprunts();
+                for (int i = 0; i < empruntsActuels.size(); i++) {
+                	vector<Livre> liste = empruntsActuels[i].getListeLivres();
                 	for (int j = 0; j < liste.size(); j++) {
         				if (liste[j].getCode() == code) {
-            				if (livreDejaEmprunte(listeEmprunts, liste[j])) {
+            				if (biblio.livreDejaEmprunte(liste[j])) {
                 				cout << "Le livre de code " << code << " est deja emprunte."<< endl;
                 				goto fin_case7;
             				}
@@ -243,26 +247,48 @@ int main() {
                 cout << "Code de l'emprunt a verifier (EMP001, EMP002, EMP003, ...) : ";
                 cin >> codeEmp;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                if(empruntExiste(listeEmprunts, codeEmp))
+                if(biblio.empruntExiste(codeEmp))
                 cout << "L'emprunt existe.";
                 else 
                 cout << "L'emprunt n'existe pas.";
                 break;
             }
             case 9: {
-            	cout << "conbien de livre a emprunter";
+            	cout << "combien de nouveaux livre a emprunter ";
             	cin >> comb;
+            	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            	cout << "combien de livre deja existant ";
+            	cin >> top;
             	cin.ignore(numeric_limits<streamsize>::max(), '\n');
             	Abonne a(0, "", "", "", "");
     			a.saisir();
             	Emprunt e9("", vector<Livre>{}, a, "", "", "");
+            	for (int k = 0; k < top; k++) {
+            		cout << "Code du livre existant #" << k + 1 << " : ";
+            		cin >> codeLiv;
+            		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            		int i = 0;
+            		for (int i = 0; i < tp.size(); i++) {
+            			if (tp[i].getCode() == codeLiv) {
+            				e9.ajouterLivre(tp[i]);
+            				i = 1;
+            				break;
+            			}
+            		}
+            		if (i = 0) {
+            			cout << "Introuvable, reessayez.\n";
+            			k--;
+            		}
+            	}
             	while(comb>0){
             		Livre l(0, "", "", 0);
     				l.saisir();
     				e9.ajouterLivre(l);
     				comb--;
+            		tp.push_back(l);
 				}
-            	cout << "entrer un code(string)";
+            	cout << "entrer un code d'emprunt (EMP001, EMP002, EMP003, ...) ";
             	cin >> CodeEmp2;
             	cin.ignore(numeric_limits<streamsize>::max(), '\n');
             	e9.setCodeEmprunt(CodeEmp2);
@@ -270,16 +296,13 @@ int main() {
             	cin >> datE;
             	cin.ignore(numeric_limits<streamsize>::max(), '\n');
             	e9.setDateEmprunt(datE);
-            	cout << "entrer un date de retour";
+            	cout << "entrer un date de retour (jj-mm-yyyy) ";
             	cin >> datR;
             	cin.ignore(numeric_limits<streamsize>::max(), '\n');
             	e9.setDateRetourPrevue(datR);
-            	cout << "entrer un etat";
-            	cin >> etat2;
-            	cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            	e9.setEtat(etat2);
+            	e9.setEtat("en cours");
             	
-            	ajouterEmprunt(listeEmprunts, e9);
+            	biblio.ajouterEmprunt(e9);
                 
                 break;
             }
@@ -294,26 +317,26 @@ int main() {
                 	cout << "Nouvelle date retour (JJ/MM/AAAA) : ";
                 	cin >> dateRet;
                 	cin.ignore(numeric_limits<streamsize>::max(), '\n');
-				}while(dateEnJours(dateRet) <= dateEnJours(dateEmp));
+				}while(Bibliotheque::dateEnJours(dateRet) <= Bibliotheque::dateEnJours(dateEmp));
 
-                modifierDatesEmprunt(listeEmprunts, codeEmp, dateEmp, dateRet);
+                biblio.modifierDatesEmprunt(codeEmp, dateEmp, dateRet);
                 break;
             }
             case 11: {
-                cout << "Code de l'emprunt a supprimer : ";
+                cout << "Code de l'emprunt a supprimer (jj-mm-yyyy) : ";
                 cin >> codeEmp;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                supprimerEmprunt(listeEmprunts, codeEmp);
+                biblio.supprimerEmprunt(codeEmp);
                 break;
             }
             case 12: 
-			afficherTousEmprunts(listeEmprunts); 
+				biblio.afficherTousEmprunts();
 			break;
             case 13: {
                 cout << "Entrez la date actuelle (JJ/MM/AAAA) : ";
                 cin >> dateActuelle;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                vector<Emprunt> retards = empruntsEnRetard(listeEmprunts, dateActuelle);
+                vector<Emprunt> retards = biblio.empruntsEnRetard(dateActuelle);
                 cout << "Emprunts en retard trouves : " << retards.size() << endl;
                 break;
             }
@@ -321,13 +344,13 @@ int main() {
                 cout << "Entrez la date d'aujourd'hui (JJ/MM/AAAA) : ";
                 cin >> dateActuelle;
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                afficherEmpruntsRetourAujourdhui(listeEmprunts, dateActuelle);
+                biblio.afficherEmpruntsRetourAujourdhui(dateActuelle);
                 break;
             }
             default: 
 			cout << "Choix invalide, veuillez reessayer." << endl; 
 			break;
         }
-    }
+    }while (choix !=0);
     return 0;
 }

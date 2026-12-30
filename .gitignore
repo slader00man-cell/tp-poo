@@ -1,0 +1,9 @@
+# IDE / editor files
+.idea/
+.vscode/
+*.iml
+
+# Build directories
+cmake-build-*/
+build/
+out/
